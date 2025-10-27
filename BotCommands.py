@@ -2,7 +2,6 @@ import os
 import io
 import nextcord
 from nextcord.ext import commands
-from typing import Optional
 from GenerateImage import generate_quote_image
 
 GUILD_ID = int(os.getenv("GUILD_ID", "0"))
@@ -25,7 +24,7 @@ class Commands(commands.Cog):
             description="The name of the person who said the quote.",
             required=True
         ),
-        image: Optional[nextcord.Attachment] = nextcord.SlashOption(
+        image: nextcord.Attachment = nextcord.SlashOption(
             name="image",
             description="Image attachment.",
             required=True
